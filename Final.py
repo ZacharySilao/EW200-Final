@@ -12,12 +12,19 @@ pygame.display.set_caption("Mage Crawl")
 
 titleBGsrc = pygame.image.load("platformPack_tilesheet.png")
 titleBGcut = (TS*3, TS*4, TS,TS)
-
 screen.fill((135, 161, 163))
 for x in range(WS):
     for y in range(WS):
       screen.blit(titleBGsrc,(x*TS,y*TS,),titleBGcut)
   
+
+titleFont = pygame.font.Font("GristledFont-Regular.ttf",90)
+title = titleFont.render('Mage Crawl', True, (177, 128, 97))
+titlerect = title.get_rect()
+titlerect.center = (320,250)
+screen.blit(title,titlerect)
+
+
 
 running = True
 while running:
