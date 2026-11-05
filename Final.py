@@ -10,8 +10,8 @@ WS = 10 #number of tiles
 screen = pygame.display.set_mode((WS*TS,WS*TS))
 pygame.display.set_caption("Mage Crawl")
 
-titleBGsrc = pygame.image.load("platformPack_tilesheet@2.png")
-titleBGcut = (TS*6, 8*TS, 120,80)
+titleBGsrc = pygame.image.load("platformPack_tile040.png")
+titleBGcut = (TS*6, 8*TS, TS,TS)
 
 
 screen.blit(titleBGsrc,(300,300,),titleBGcut)
