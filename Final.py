@@ -10,14 +10,20 @@ WS = 10 #number of tiles
 screen = pygame.display.set_mode((WS*TS,WS*TS))
 pygame.display.set_caption("Mage Crawl")
 
-titleBGsrc = pygame.image.load("platformPack_tile040.png")
-titleBGcut = (TS*6, 8*TS, TS,TS)
+titleBGsrc = pygame.image.load("platformPack_tilesheet.png")
+titleBGcut = (TS*3, TS*4, TS,TS)
 
-
-screen.blit(titleBGsrc,(300,300,),titleBGcut)
+screen.fill((135, 161, 163))
+for x in range(WS):
+    for y in range(WS):
+      screen.blit(titleBGsrc,(x*TS,y*TS,),titleBGcut)
+  
 
 running = True
 while running:
+    pygame.display.flip()
+    
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -26,6 +32,5 @@ while running:
             running = False
     
     
-    pygame.display.flip()
 
 pygame.quit()
