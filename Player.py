@@ -7,9 +7,54 @@ class Player(pygame.sprite.Sprite):
         
         self.image = pygame.Surface((40,40))
         self.image.fill((120,81,169))
-        self.pos = pos
+        self.position = position
         self.rect = self.image.get_rect(center=pos)
         self.speed = 4
+        self.speedx = 0
+        self.speedy = 0
         self.angle = 0
     
+    def handle_event(self,event):
+        if event.type == pygame.MOUSEMOTION:
+            self.angle = self.getangle(event.pos)
+            
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_a: self.speedx -= self.speed
+            if event.key == pygame.K_d: self.speedx += self.speed
+            if event.key == pygame.K_w: self.speedy -= self.speed
+            if event.key == pygame.K_s: self.speedy += self.speed
+        
+        if event.type == pygame.KEYUP:
+            if event.key == pygame.K_a: self.speedx += self.speed
+            if event.key == pygame.K_d: self.speedx -= self.speed
+            if event.key == pygame.K_w: self.speedy += self.speed
+            if event.key == pygame.K_s: self.speedy -= self.speed
+        
+        
+            
+    
+    def update(self):
+        
+        self.rect.x += self.speedx
+        self.rect.y += self.speedy
+        
+        if self.rect.left <0:
+            self.rect.left =0
+        if self.rect.right > 640:
+            self.rect.right = 640
+        if self.rect.top < 0:
+            self.rect.top = 0
+        if self.rect.bottom > 640:
+            self.rect.bottom = 640
+        
+        self.position = self.rect.center
+    
+    def getangle(self,mousepos):
+        playerx, playery = self.position
+        cursorx, cursory = mousepos
+        deltax = cursorx - playerx
+        deltay = cursory - playery
+        
+        radangle = math.atan2(deltay,deltax)
+        return math.degrees(radangle)
         
