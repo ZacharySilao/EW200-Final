@@ -1,14 +1,14 @@
 import pygame
 import math
 
-class Player(pygame.sprite.Sprite):
+class character(pygame.sprite.Sprite):
     def __init__(self, position):
         super().__init__()
         
         self.image = pygame.Surface((40,40))
         self.image.fill((120,81,169))
         self.position = position
-        self.rect = self.image.get_rect(center=pos)
+        self.rect = self.image.get_rect(center=position)
         self.speed = 4
         self.speedx = 0
         self.speedy = 0
@@ -50,10 +50,10 @@ class Player(pygame.sprite.Sprite):
         self.position = self.rect.center
     
     def getangle(self,mousepos):
-        playerx, playery = self.position
+        characterx, charactery = self.position
         cursorx, cursory = mousepos
-        deltax = cursorx - playerx
-        deltay = cursory - playery
+        deltax = cursorx - characterx
+        deltay = cursory - charactery
         
         radangle = math.atan2(deltay,deltax)
         return math.degrees(radangle)
