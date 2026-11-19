@@ -35,23 +35,31 @@ for x in range(WS):
 
 FireSlabsrc = pygame.image.load("runeBlack_rectangle_sheet.png")
 FireSlabcut = (0,258,50,86)
+FireRune = FireSlabsrc.subsurface(FireSlabcut)
+ScaledFireRune = pygame.transform.smoothscale_by(FireRune,2)
+FireRune = ScaledFireRune.get_rect(center=(320,320))
 
 
+screen.fill((135, 161, 163))
+for x in range(WS):
+    for y in range(WS):
+        screen.blit(titleBGsrc,(x*TS,y*TS,),titleBGcut)
+select = False
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             running = False
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and select == True:
             running = False
-    screen.fill((135, 161, 163))
-    for x in range(WS):
-        for y in range(WS):
-            screen.blit(titleBGsrc,(x*TS,y*TS,),titleBGcut)
-          
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_1:
+                select = True
+                pygame.draw.rect(screen,(0,255,0),[295,450,50,50])
+                print("fire rune")
     
-    screen.blit(FireSlabsrc,(320,320,),FireSlabcut)
+      
+    screen.blit(ScaledFireRune, FireRune)
     pygame.display.flip()
     
 
