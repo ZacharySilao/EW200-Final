@@ -8,7 +8,7 @@ def drawFirstScreen(screen):
     screen.fill((135, 161, 163))
     for x in range(WS):
         for y in range(WS):
-          screen.blit(titleBGsrc,(x*TS,y*TS,),titleBGcut)
+            screen.blit(titleBGsrc,(x*TS,y*TS,),titleBGcut)
           
     titleFont = pygame.font.Font("Noticed Display Font Trial.otf",90)
     title = titleFont.render('Mage Crawl', True, (120, 81, 169))
