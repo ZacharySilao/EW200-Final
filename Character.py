@@ -5,18 +5,23 @@ class character(pygame.sprite.Sprite):
     def __init__(self, position):
         super().__init__()
         
-        self.image = pygame.Surface((40,40))
-        self.image.fill((120,81,169))
+        self.origimage = pygame.image.load("character.png").convert_alpha()
+        self.image = self.origimage
         self.position = position
         self.rect = self.image.get_rect(center=position)
         self.speed = 4
         self.speedx = 0
         self.speedy = 0
         self.angle = 0
-    
+        self.mousepos = position
+        
     def handle_event(self,event):
         if event.type == pygame.MOUSEMOTION:
-            self.angle = self.getangle(event.pos)
+            self.mousepos = event.pos
+            self.angle = self.getangle(self.mousepos)
+            self.image = pygame.transform.rotate(self.origimage, -self.angle)
+            self.rect = self.image.get_rect(center = self.position)
+            
             
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_a: self.speedx -= self.speed
@@ -38,16 +43,17 @@ class character(pygame.sprite.Sprite):
         self.rect.x += self.speedx
         self.rect.y += self.speedy
         
-        if self.rect.left <0:
-            self.rect.left =0
-        if self.rect.right > 640:
-            self.rect.right = 640
-        if self.rect.top < 0:
-            self.rect.top = 0
-        if self.rect.bottom > 640:
-            self.rect.bottom = 640
+        if self.rect.left <0:self.rect.left =0
+        if self.rect.right > 640:self.rect.right = 640
+        if self.rect.top < 0:self.rect.top = 0
+        if self.rect.bottom > 640:self.rect.bottom = 640
+            
         
         self.position = self.rect.center
+        
+        self.angle = self.getangle(self.mousepos)
+        self.image = pygame.transform.rotate(self.origimage, -self.angle)
+        self.rect = self.image.get_rect(center = self.position)
     
     def getangle(self,mousepos):
         characterx, charactery = self.position

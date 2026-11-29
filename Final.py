@@ -4,6 +4,7 @@ from secondscreen import drawSecondScreen
 import math
 from Character import character
 from projectile import Projectile
+from map1 import drawMap1
 pygame.init()
 clock = pygame.time.Clock()
 
@@ -26,22 +27,36 @@ while running:
     pygame.display.flip()
 
 
-select = False
+
+
+class_select = {
+    'fire': [100,350,100,25],
+    'water':[300,350,100,25],
+    }
+
+_class = None
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
             running = False
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and select == True:
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE and _class is not None:
             running = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_1:
-                select = True
+                _class = 'fire'
                 print("fire rune")
+
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_2:
+                _class = 'water'
+                print("water rune")
+
     
     drawSecondScreen(screen)
-    if select == True: pygame.draw.rect(screen,(0,255,0),[295,450,50,50])
+    if _class is not None:
+        pygame.draw.rect(screen,(0,255,0), class_select[_class])
     pygame.display.flip()
+
 
 
 character = character((int(WS*TS/2),int(WS*TS/2)))
@@ -64,10 +79,11 @@ while running:
             vx = math.cos(radangle)*projSpeed
             vy = math.sin(radangle)*projSpeed
             projectiles.add(Projectile(character.position, vx, vy, character.angle))
+            
     character.update()
     projectiles.update()       
             
-    screen.fill((255,255,0))
+    drawMap1(screen)
     projectiles.draw(screen)
     screen.blit(character.image, character.rect)
     pygame.display.flip()

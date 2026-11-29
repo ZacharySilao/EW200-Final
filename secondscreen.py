@@ -15,6 +15,14 @@ def drawSecondScreen(screen):
     FireSlabcut = (0,258,50,86)
     FireRune = FireSlabsrc.subsurface(FireSlabcut)
     ScaledFireRune = pygame.transform.smoothscale_by(FireRune,2)
-    FireRune = ScaledFireRune.get_rect(center=(320,320))
+    FireRune = ScaledFireRune.get_rect(center=(150,250))
     screen.blit(ScaledFireRune, FireRune)
+
+
+    WaterSlabsrc = pygame.image.load("runeBlack_rectangle_sheet.png")
+    WaterSlabcut = (150,172,50,86)
+    WaterRune = WaterSlabsrc.subsurface(WaterSlabcut)
+    ScaledWaterRune = pygame.transform.smoothscale_by(WaterRune,2)
+    WaterRune = ScaledWaterRune.get_rect(center=(350,250))
+    screen.blit(ScaledWaterRune, WaterRune)
 
