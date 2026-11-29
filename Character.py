@@ -9,11 +9,12 @@ class character(pygame.sprite.Sprite):
         self.image = self.origimage
         self.position = position
         self.rect = self.image.get_rect(center=position)
-        self.speed = 4
+        self.speed = 2
         self.speedx = 0
         self.speedy = 0
         self.angle = 0
         self.mousepos = position
+        self.speed_multiplier = 1
         
     def handle_event(self,event):
         if event.type == pygame.MOUSEMOTION:
@@ -35,13 +36,12 @@ class character(pygame.sprite.Sprite):
             if event.key == pygame.K_w: self.speedy += self.speed
             if event.key == pygame.K_s: self.speedy -= self.speed
         
-        
-            
+ 
     
     def update(self):
         
-        self.rect.x += self.speedx
-        self.rect.y += self.speedy
+        self.rect.x += int(self.speedx * self.speed_multiplier)
+        self.rect.y += int(self.speedy * self.speed_multiplier)
         
         if self.rect.left <0:self.rect.left =0
         if self.rect.right > 640:self.rect.right = 640

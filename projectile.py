@@ -2,11 +2,11 @@ import pygame
 
 class Projectile(pygame.sprite.Sprite):
     
-    def __init__(self,position, vx, vy, angle):
+    def __init__(self,position, vx, vy, angle, size = (16,8), color = (255,0,0), damage = 1):
         super().__init__()
         
-        self.origimage = pygame.Surface((16,8))
-        self.origimage.fill((255,0,0))
+        self.origimage = pygame.Surface(size)
+        self.origimage.fill(color)
         self.image = pygame.transform.rotate(self.origimage, -angle)
         self.rect = self.image.get_rect(center = position)
         

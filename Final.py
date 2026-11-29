@@ -65,8 +65,13 @@ projSpeed = 8
 overheat_count = 0
 overheat = False
 overheat_start = 0
+speed_boost = 2
+waterboost = False
+wall1 = pygame.Rect(80,144,64,192)
+wall2 = pygame.Rect(512,304,64,192)
 running = True
 while running:
+    drawMap1(screen)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             pygame.quit()
@@ -76,7 +81,7 @@ while running:
         
         character.handle_event(event)
       
-      
+#fire class      
         if _class == 'fire':      
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and overheat != True:
                 overheat_count+=1
@@ -88,13 +93,11 @@ while running:
                 if overheat_count >= 5:
                     print('overheat')
                     overheat = True
-                    overheat_start = pygame.time.get_ticks()
-                
+                    overheat_start = pygame.time.get_ticks()    
             if overheat == True and (pygame.time.get_ticks() - overheat_start >= 3000):
                 print('overheat over')
                 overheat_count = 0
-                overheat = False
-            
+                overheat = False 
             if pygame.mouse.get_pressed()[2]:
                 print('SPRAY')
                 character.angle = character.getangle(pygame.mouse.get_pos())
@@ -103,11 +106,39 @@ while running:
                 vy = math.sin(radangle)*projSpeed
                 projectiles.add(Projectile(character.position, vx, vy, character.angle))
                 
+#water class
+        if _class == 'water':
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                character.angle = character.getangle(event.pos)
+                radangle = math.radians(character.angle)
+                vx = math.cos(radangle)*projSpeed
+                vy = math.sin(radangle)*projSpeed
+                projectiles.add(Projectile(character.position, vx, vy, character.angle, color = (0,100,255)))
             
+            if pygame.mouse.get_pressed()[2]:
+                waterboost = True
+                character.speed_multiplier = speed_boost
+                
+            else:
+                waterboost = False
+                character.speed_multiplier = 1
+                
+    
+    
+    if waterboost == True: pygame.draw.circle(screen, (0,150,255), character.rect.center,30,3)
+    
+    old_position = character.position
     character.update()
-    projectiles.update()       
-            
-    drawMap1(screen)
+    
+    #flag
+    if character.rect.colliderect(wall1) or character.rect.colliderect(wall2):
+        character.position = old_position
+        character.rect.center = old_position
+        
+        
+    projectiles.update()            
+    pygame.draw.rect(screen,(150,100,60),wall1)
+    pygame.draw.rect(screen,(150,100,60),wall2)
     projectiles.draw(screen)
     screen.blit(character.image, character.rect)
     pygame.display.flip()
