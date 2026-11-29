@@ -62,6 +62,9 @@ while running:
 character = character((int(WS*TS/2),int(WS*TS/2)))
 projectiles = pygame.sprite.Group()
 projSpeed = 8
+overheat_count = 0
+overheat = False
+overheat_start = 0
 running = True
 while running:
     for event in pygame.event.get():
@@ -72,13 +75,34 @@ while running:
             running = False
         
         character.handle_event(event)
+      
+      
+        if _class == 'fire':      
+            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and overheat != True:
+                overheat_count+=1
+                character.angle = character.getangle(event.pos)
+                radangle = math.radians(character.angle)
+                vx = math.cos(radangle)*projSpeed
+                vy = math.sin(radangle)*projSpeed
+                projectiles.add(Projectile(character.position, vx, vy, character.angle))
+                if overheat_count >= 5:
+                    print('overheat')
+                    overheat = True
+                    overheat_start = pygame.time.get_ticks()
+                
+            if overheat == True and (pygame.time.get_ticks() - overheat_start >= 3000):
+                print('overheat over')
+                overheat_count = 0
+                overheat = False
             
-        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            character.angle = character.getangle(event.pos)
-            radangle = math.radians(character.angle)
-            vx = math.cos(radangle)*projSpeed
-            vy = math.sin(radangle)*projSpeed
-            projectiles.add(Projectile(character.position, vx, vy, character.angle))
+            if pygame.mouse.get_pressed()[2]:
+                print('SPRAY')
+                character.angle = character.getangle(pygame.mouse.get_pos())
+                radangle = math.radians(character.angle)
+                vx = math.cos(radangle)*projSpeed
+                vy = math.sin(radangle)*projSpeed
+                projectiles.add(Projectile(character.position, vx, vy, character.angle))
+                
             
     character.update()
     projectiles.update()       
