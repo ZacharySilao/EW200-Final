@@ -15,6 +15,8 @@ class character(pygame.sprite.Sprite):
         self.angle = 0
         self.mousepos = position
         self.speed_multiplier = 1
+        self.health = 5
+        
         
     def handle_event(self,event):
         if event.type == pygame.MOUSEMOTION:
@@ -64,3 +66,5 @@ class character(pygame.sprite.Sprite):
         radangle = math.atan2(deltay,deltax)
         return math.degrees(radangle)
         
+    def take_damage(self, amount):
+        self.health -= amount

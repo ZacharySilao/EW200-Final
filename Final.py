@@ -5,8 +5,12 @@ import math
 from Character import character
 from projectile import Projectile
 from map1 import drawMap1
+from zombie import Zombie
+from ghost import Ghost
+from gameoverscreen import drawGameOverScreen
 pygame.init()
 clock = pygame.time.Clock()
+gamesound = pygame.mixer.Sound('bonk.mp3')
 
 
 TS = 64
@@ -69,6 +73,13 @@ speed_boost = 2
 waterboost = False
 wall1 = pygame.Rect(80,144,64,192)
 wall2 = pygame.Rect(512,304,64,192)
+zombies = pygame.sprite.Group()
+zombies.add(Zombie(100,540))
+ghosts = pygame.sprite.Group()
+ghosts.add(Ghost(540,100))
+kills = 0
+wave = 0
+game_over = False
 running = True
 while running:
     drawMap1(screen)
@@ -135,13 +146,70 @@ while running:
         character.position = old_position
         character.rect.center = old_position
         
-        
-    projectiles.update()            
+    for zombie in zombies:
+        for p in pygame.sprite.spritecollide(zombie, projectiles, True):
+            if zombie.alive():
+                zombie.take_damage(p.damage)
+                if not zombie.alive(): kills += 1
+    for ghost in ghosts:
+        for p in pygame.sprite.spritecollide(ghost, projectiles, True):
+            if ghost.alive():
+                ghost.take_damage(p.damage)
+                if not ghost.alive(): kills += 1
+    if len(zombies) ==0 and len(ghosts) == 0:
+        wave +=1
+        if wave == 1:
+            zombies.add(Zombie(100,540))
+            ghosts.add(Ghost(540,100))
+        elif wave == 2:
+            zombies.add(Zombie(100,540))
+            zombies.add(Zombie(540,540))
+            ghosts.add(Ghost(540,100))
+        elif wave == 3:
+            zombies.add(Zombie(100,540))
+            ghosts.add(Ghost(540,100))
+            zombies.add(Zombie(540,540))
+            ghosts.add(Ghost(100,100))
+        else:
+            game_over = True
+            running = False
+            
+            
+    
+    
+    
+    
+    projectiles.update()
+    zombies.update(character.position,wall1,wall2)
+    ghosts.update(character.position)
+    for zombie in zombies:
+        if character.rect.colliderect(zombie.rect):
+            character.take_damage(1)
+    for ghost in ghosts:
+        if character.rect.colliderect(ghost.rect):
+            character.take_damage(1)
+    if character.health <= 0:
+        print('game over')
+        pygame.mixer.Sound.play(gamesound)
+        game_over = True
+        running = False
+            
     pygame.draw.rect(screen,(150,100,60),wall1)
     pygame.draw.rect(screen,(150,100,60),wall2)
     projectiles.draw(screen)
+    zombies.draw(screen)
+    ghosts.draw(screen)
     screen.blit(character.image, character.rect)
     pygame.display.flip()
     clock.tick(60)
     
+    
+while game_over:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            game_over = False
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            game_over = False
+    drawGameOverScreen(screen,kills)
+    pygame.display.flip()
 pygame.quit()

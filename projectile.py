@@ -14,7 +14,7 @@ class Projectile(pygame.sprite.Sprite):
         self.y = float(position[1])
         self.vx = vx
         self.vy = vy
-    
+        self.damage = damage
     
     def update(self):
         self.x += self.vx
