@@ -14,6 +14,14 @@ Keyboard King: Uses keyboard inputs for movement and move screens
 Tiler: Map and background utilize tile sheets
 Sound Blaster: when you die or win, a sound is played
 Level Up: Each time you defeat a wave, move enemies spawn
+Points-R-Us: Tracks how many monsters are killed
+Tricky Trig: The getangle method in Character.py
+Shooter: Shoots Projectiles
+Terminator: Monesters Track the Player
+Shifting Screens: Uses Multiple Screens
+Fancy Fonts: Used a font for title and direction
+The Walls Are Hard: line 45 in Final.py
+
 
 
 
