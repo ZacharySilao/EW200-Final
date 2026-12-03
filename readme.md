@@ -6,6 +6,7 @@ Instructions:
 - Mouse to aim
 - Left click for primary fire
 - Right click for special ability
+- 1 and 2 to choose a class
 
 
 Achievements:
